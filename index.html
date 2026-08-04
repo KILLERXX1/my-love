@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush: #f7e4e6;
+    --rose: #d97a86;
+    --deep: #7a2e3a;
+    --cream: #fff9f5;
+    --gold: #c9a15a;
+    --ink: #4a2530;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    min-height:100vh;
+    font-family:'Cormorant Garamond', serif;
+    background: linear-gradient(180deg, var(--cream), var(--blush) 60%, #f3d9dd);
+    color: var(--ink);
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* floating hearts */
+  .heart{
+    position:fixed; bottom:-40px; font-size:18px; color: var(--rose);
+    opacity:0.55; animation: rise linear infinite; pointer-events:none;
+  }
+  @keyframes rise{
+    to{ transform: translateY(-110vh) translateX(var(--drift,0px)) rotate(20deg); opacity:0; }
+  }
+
+  .wrap{
+    max-width:640px; margin:0 auto; padding: 80px 24px 120px;
+    position:relative; z-index:2;
+  }
+
+  .eyebrow{
+    text-align:center; letter-spacing:0.35em; text-transform:uppercase;
+    font-family:'Cormorant Garamond'; font-size:13px; color: var(--gold);
+    margin-bottom:18px;
+  }
+
+  h1{
+    font-family:'Playfair Display', serif;
+    font-style:italic; font-weight:600;
+    font-size: clamp(36px, 7vw, 58px);
+    text-align:center; color: var(--deep);
+    line-height:1.15;
+  }
+  h1 .name{
+    display:block; font-weight:700; font-style:normal;
+    font-size: clamp(44px, 9vw, 74px);
+    color: var(--rose);
+    margin-top:6px;
+  }
+
+  .sub{
+    text-align:center; font-size:19px; color: var(--ink);
+    max-width:420px; margin: 22px auto 0; opacity:0.85;
+  }
+
+  .divider{
+    display:flex; align-items:center; gap:14px; margin: 50px 0 40px;
+  }
+  .divider::before, .divider::after{
+    content:""; flex:1; height:1px; background: var(--gold); opacity:0.4;
+  }
+  .divider span{ color: var(--gold); font-size:20px; }
+
+  .letter{
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(201,161,90,0.3);
+    border-radius: 4px;
+    padding: 44px 38px;
+    position:relative;
+    box-shadow: 0 30px 60px -30px rgba(122,46,58,0.35);
+  }
+  .letter::before{
+    content:"❝";
+    font-family:'Playfair Display';
+    position:absolute; top:10px; left:20px;
+    font-size:50px; color: var(--rose); opacity:0.25;
+  }
+  .letter p{
+    font-size:21px; line-height:1.75; color: var(--ink);
+    margin-bottom:16px;
+  }
+  .letter p:last-child{ margin-bottom:0; }
+  .signature{
+    text-align:right; font-family:'Playfair Display'; font-style:italic;
+    font-size:22px; color: var(--deep); margin-top:24px;
+  }
+
+  .reasons-title{
+    text-align:center; font-family:'Playfair Display'; font-style:italic;
+    font-size:26px; color: var(--deep); margin: 60px 0 26px;
+  }
+  .reasons{
+    list-style:none; display:flex; flex-direction:column; gap:14px;
+  }
+  .reasons li{
+    background: rgba(255,255,255,0.5);
+    border-left: 3px solid var(--rose);
+    padding: 14px 20px;
+    font-size:19px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .button-row{
+    text-align:center; margin-top:60px;
+  }
+  .love-btn{
+    font-family:'Cormorant Garamond'; font-weight:600; font-size:18px;
+    letter-spacing:0.06em; text-transform:uppercase;
+    background: var(--rose); color: white;
+    border:none; padding:16px 40px; border-radius:40px;
+    cursor:pointer; transition: transform .2s ease, background .2s ease;
+    box-shadow: 0 10px 30px -10px rgba(217,122,134,0.6);
+  }
+  .love-btn:hover{ transform: scale(1.05); background: var(--deep); }
+
+  .reply{
+    text-align:center; margin-top:24px; font-family:'Playfair Display';
+    font-style:italic; font-size:22px; color: var(--deep);
+    min-height:30px;
+  }
+
+  footer{
+    text-align:center; margin-top:70px; font-size:13px; letter-spacing:0.1em;
+    color: var(--gold); text-transform:uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="eyebrow">A little something for</div>
+  <h1>My Love<span class="name" id="herName">Hbibti</span></h1>
+  <p class="sub">Click "editi smiytha" bach tbeddel smiya b smiya dyalha, w ghayer l-message b li bghiti.</p>
+
+  <div class="divider"><span>♡</span></div>
+
+  <div class="letter">
+    <p id="p1">Bghitek bezzaf, w mabghitch tnsi shhal nta muhima 3endi. Kol nhar li kanchoufek fih, kaykon ahsen mn li 9bel.</p>
+    <p id="p2">Ma3rftch kifach nwsef bezaf li kanhess bih, walakin ana ghadi n7awel kol yom nwrik b l-af3al.</p>
+    <div class="signature">— Dima m3ak</div>
+  </div>
+
+  <div class="reasons-title">3lach kanbghik</div>
+  <ul class="reasons">
+    <li>🌹 Dhehkatek katbeddel nhari</li>
+    <li>💌 Kayn3jbni kifach katfehmni bla ma nhder</li>
+    <li>🌙 M3ak, kola blaysa katb9a dar</li>
+    <li>✨ Nta l-plan b3d li ana ghadi nwsel liha</li>
+  </ul>
+
+  <div class="button-row">
+    <button class="love-btn" id="loveBtn">Kanbghik</button>
+  </div>
+  <div class="reply" id="reply"></div>
+
+  <footer>Made with ♡</footer>
+</div>
+
+<script>
+  // floating hearts background
+  for(let i=0;i<20;i++){
+    const h = document.createElement('div');
+    h.className='heart';
+    h.textContent = ['♡','❤','♥'][Math.floor(Math.random()*3)];
+    h.style.left = Math.random()*100+'vw';
+    h.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    h.style.animationDuration = (7+Math.random()*8)+'s';
+    h.style.animationDelay = (Math.random()*10)+'s';
+    h.style.fontSize = (14+Math.random()*14)+'px';
+    document.body.appendChild(h);
+  }
+
+  const btn = document.getElementById('loveBtn');
+  const reply = document.getElementById('reply');
+  const messages = ["Ana kanbghik ktar ♡", "Ila l-abad m3ak 🌙", "Nta kolshi liya ✨"];
+  let count = 0;
+  btn.addEventListener('click', () => {
+    reply.textContent = messages[count % messages.length];
+    count++;
+  });
+</script>
+
+</body>
+</html>
